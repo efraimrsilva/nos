@@ -1,7 +1,16 @@
 /* Regras de AuthForm e account-motion.css do Next.js, adaptadas ao template Angular. */
 .account-access-layout { align-items:start; }
+@media (min-width:960px) {
+  .auth-layout.account-access-layout {
+    max-width:67rem;
+    margin-inline:auto;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .account-access-layout > app-account-story { align-self:stretch; }
+  .account-access-layout > .access-panel { width:100%; }
+}
 .access-panel > .sr-only { margin:0; }
-.access-panel { padding:clamp(1.25rem,2.5vw,1.625rem); }
+.access-panel { padding:clamp(1rem,2vw,1.625rem); }
 .access-panel .auth-modes { display:grid; grid-template-columns:1fr 1fr; position:relative; gap:0; padding:0; }
 .access-panel .auth-modes::after { content:""; position:absolute; bottom:0; left:0; height:2px; width:50%; background:var(--leaf); pointer-events:none; }
 .access-panel[data-auth-mode="login"] .auth-modes::after { transform:translateX(100%); }
@@ -12,6 +21,14 @@
 .auth-mode-content { display:flow-root; }
 .access-panel .auth-fields { gap:1.125rem; margin-block:1.5rem 0; }
 .access-panel .auth-field { gap:.45rem; }
+.auth-field:has(> #access-help) { position:relative; }
+#access-help { position:absolute; z-index:2; inset-block-end:calc(100% + .4rem); inset-inline-start:0; width:max-content; max-width:100%; margin:0;
+  padding:.45rem .65rem; border:1px solid #000; border-radius:.55rem;
+  background:#000; color:#fff; font-size:.8rem; line-height:1.35; }
+#access-help::before { content:""; position:absolute; inset-block-end:-.28rem; inset-inline-start:.8rem;
+  width:.5rem; height:.5rem; transform:rotate(45deg);
+  background:#000; border-bottom:1px solid #000; border-right:1px solid #000; }
+.access-panel .auth-field:not(:has(#access-password:focus)) #access-help { display:none; }
 .access-panel .auth-field label { font-size:.875rem; }
 .access-panel .auth-field:focus-within label { color:var(--leaf); }
 .access-panel .auth-field input:focus { border-color:var(--leaf); box-shadow:0 0 0 3px color-mix(in srgb,var(--leaf) 12%,transparent); }

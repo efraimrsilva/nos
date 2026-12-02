@@ -1,3 +1,7 @@
+## 01/12/2026 — Versículo no painel inicial da Conta (v4.0.2)
+
+Amós 3:3 entrou no título da Conta e do Atlas, com “juntos” e “acordo” em tom terracota. Página pública e Atlas conferidos em 390 e 1280 pixels. [Registro da entrega](registros/registro-v4.0.2-2026-12-01-imp-conta-fun-versiculo-inicial.md).
+
 ## 26/11/2026 — Migração das variáveis públicas do Netlify
 
 Nomes neutros configurados em Production. Angular e funções usam o mesmo Supabase e preservam os segredos existentes. Testes de integração e build local de produção aprovados. O Netlify publicou 4d9d8bf. As duas variáveis NEXT_PUBLIC foram excluídas após confirmação e a Conta foi reconferida. [Registro da migração](registros/registro-v4.0.1-2026-11-26-02-imp-netlify-fun-variaveis-angular.md).

@@ -1,13 +1,24 @@
-:host { display:block; min-width:0; }
+:host { display:block; min-width:0; container-type:inline-size; }
 .account-story {
   position:relative; display:grid; gap:.65rem; align-content:start; padding:clamp(1rem,3vw,2rem);
   border:1px solid var(--line); border-radius:.75rem; background:var(--hero);
 }
+.account-story:not(.welcome-story) { --story-unit:clamp(8px, calc(4.8px + 1vw), 16px); gap:calc(.65 * var(--story-unit)); padding:calc(1.5 * var(--story-unit)) calc(2 * var(--story-unit)) calc(.375 * var(--story-unit)); }
 h2 { font:500 clamp(1.55rem,4vw,3rem)/1.12 Georgia,serif; }
 em { color:var(--leaf); }
+.account-verse { font-size:calc(1.85 * var(--story-unit)); }
+@media (min-width:960px) {
+  .account-verse {
+    /* A linha mais longa em Georgia ocupa cerca de 13,1 vezes o tamanho da fonte. */
+    font-size:calc((100cqi - 4 * var(--story-unit) - 2px) / 13.1);
+  }
+  .account-verse > span { display:block; }
+}
+.account-verse em { color:#9a492b; }
+.account-verse-reference { color:var(--leaf); font-size:calc(.875 * var(--story-unit)); font-weight:700; }
 .welcome-kicker { color:var(--leaf); font-size:.75rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
 .account-story:has(.welcome-kicker) { min-height:0; gap:1rem; }
-.account-tree { position:relative; width:min(58%, 11rem); justify-self:center; }
+.account-tree { position:relative; width:min(100%, calc(20 * var(--story-unit))); justify-self:center; }
 img { display:block; width:100%; height:auto; }
 .account-tree-lights { position:absolute; inset:8% 4% 12%; pointer-events:none; }
 .account-tree-lights > span {
@@ -17,11 +28,12 @@ img { display:block; width:100%; height:auto; }
 }
 .account-tree-lights > span::before {
   content:""; position:absolute; top:90%; width:4px; height:4px;
-  border-radius:50%; background:#ffe6ab; box-shadow:0 0 9px 2px #edc975;
+  border-radius:50%; background:#ffe6ab; box-shadow:0 0 5px 2px #ffe4a0, 0 0 14px 4px #e9b84eaa;
 }
 .reflection { display:grid; gap:.35rem; text-align:center; }
 .reflection p { min-block-size:3lh; display:grid; align-content:center; color:var(--leaf); font:italic 1rem/1.45 Georgia,serif; }
-.account-story:not(.welcome-story) .reflection p { font-size:calc(1rem + 1px); }
+.account-story:not(.welcome-story) .reflection { margin-block-start:calc(-.4 * var(--story-unit)); gap:calc(.35 * var(--story-unit)); }
+.account-story:not(.welcome-story) .reflection p { min-block-size:2.7lh; font-size:1.0625rem; }
 .reflection-track { height:3px; overflow:hidden; border-radius:3px; background:var(--line); }
 .reflection-track > span { display:block; height:100%; background:var(--leaf); transform-origin:left; animation:story-progress 10s linear both; }
 .account-story:not(.welcome-story) .reflection-track { background:var(--reflection-base,#9b9f9a); }
@@ -32,17 +44,29 @@ img { display:block; width:100%; height:auto; }
 .story-paused :is(.reflection p, .reflection-track > span, .account-tree-lights > span) { animation-play-state:paused; }
 @media (min-width: 960px) {
   .account-story { min-height:34rem; align-content:space-between; }
-  .account-tree { width:min(86%, 21rem); }
+  .account-story:not(.welcome-story) {
+    --story-unit:calc(.9375 * clamp(8px, calc(4.8px + 1vw), 16px));
+    min-height:100%; grid-template-columns:minmax(0,1fr);
+    /* A linha da árvore absorve a folga vertical sem alterar a escala entre as abas. */
+    grid-template-rows:auto auto minmax(min-content,1fr) auto; align-content:start;
+  }
+  .account-story:not(.welcome-story) .account-tree { width:300px; align-self:center; }
+  .account-story:not(.welcome-story) .reflection-track { height:calc(.1875 * var(--story-unit)); }
+  .account-story:not(.welcome-story) .reflection button { font-size:var(--story-unit); }
 }
 @media (prefers-reduced-motion:no-preference) {
   .account-tree { animation:story-arrive .75s ease-out both; }
   .account-story:not(.welcome-story) .reflection p { animation:story-phrase 10s ease-in-out both; }
+  @media (min-width:960px) {
+    .account-story:not(.welcome-story) .account-tree { animation-name:story-fade; }
+  }
 }
 @media (prefers-reduced-motion:reduce) {
   .account-tree-lights { display:none; }
   .account-tree-lights > span { animation:none; }
 }
 @keyframes story-arrive { from { opacity:0; transform:scale(.95); } }
+@keyframes story-fade { from { opacity:0; } }
 @keyframes story-light {
   from { opacity:0; transform:translate(0,0); }
   18%,75% { opacity:.9; }
@@ -54,3 +78,17 @@ img { display:block; width:100%; height:auto; }
   100% { opacity:0; transform:translateY(-4px); }
 }
 @keyframes story-progress { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+
+@media (max-width:959.98px) {
+  .account-story:not(.welcome-story) {
+    gap:clamp(.35rem, 2cqi, .65rem);
+    padding-inline:clamp(.75rem, 6cqi, 2rem);
+    padding-block-start:clamp(.65rem, 4.7cqi, 1.5rem);
+    padding-block-end:.375rem;
+  }
+  .account-verse { font-size:clamp(1rem, 5.25cqi, 1.75rem); }
+  .account-verse-reference { font-size:clamp(.75rem, 2.8cqi, .875rem); }
+  .account-tree { width:min(46cqi, 11rem); }
+  .account-story:not(.welcome-story) .reflection { margin-block-start:-.4rem; gap:.35rem; }
+  .account-story:not(.welcome-story) .reflection p { font-size:clamp(.875rem, 3.5cqi, 1.0625rem); }
+}

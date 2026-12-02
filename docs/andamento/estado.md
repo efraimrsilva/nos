@@ -1,4 +1,16 @@
-# Estado atual — Angular v4.0.1 — 2026-11-26
+# Estado atual — Angular v4.0.2 — 2026-12-01
+
+**Resultado.** Amós 3:3 substitui o título do painel público da Conta, com “juntos” e “acordo” em tom terracota. Atlas sincronizado nas fichas 01 e 02. [Registro da entrega](registros/registro-v4.0.2-2026-12-01-imp-conta-fun-versiculo-inicial.md).
+
+**Validação.** Conta e Atlas conferidos em Chrome via Playwright em 390 e 1280 pixels. Supabase local indisponível. Conferência da página pública com servidor direto do Angular.
+
+**Continuidade.** DOCS_DIR docs. Branch main, base 214eb66. Contador 118 a partir do último valor registrado (117). Último marco de auditoria 100, próximo 200. Próxima fase planejada: inventariar comandos e saída de build para Nx e automação.
+
+**Commit pendente.** Exibição de Amós 3:3 no painel inicial da Conta e no Atlas. Sugestão de mensagem: Atualiza o painel inicial da Conta com Amós 3:3. Publicação pendente.
+
+**Ferramentas.** Superpowers para orientar o ajuste e a verificação. Angular e Chrome via Playwright para a conferência pública.
+
+## Navegação e migração do Netlify — Angular v4.0.1 — 2026-11-26
 
 **Resultado.** Cinco guias independentes do Núcleo no Angular e no Atlas. Conexões incorpora a prévia de perfis, com redirecionamento do caminho antigo. Faixa secundária e separadores removidos. [Registro](registros/registro-v4.0.1-2026-11-26-imp-navegacao-nucleo-fun-guias-independentes.md) · [Galeria](../wireframes/comparacoes/v4.0.1-2026-11-26-guias-nucleo-tela-38-tela-40-tela-44-tela-49-tela-55-tela-61/index.html).
 
@@ -1106,7 +1118,7 @@ Testes de caixa preta agrupados no MVP01:18 novos casos M01-063–080 e revisão
 
 ## Destaque da administração — v3.0.5 — 2026-10-21
 
-**Resultado:** selo verde com texto em negrito e escudo decorativo para “Você administra este Núcleo.”; condicionado ao papel admin da sessão existente. Mensagem de participante preservada. Página e Atlas alinhados; manifestos3.0.5. DOCS_DIR:docs. **Validação:** tipos, seis testes de lógica e sintaxe do Atlas aprovados, autorrevisão/diff. Sem inspeção visual autenticada ou build novo. [Registro](registros/registro-v3.0.5-2026-10-21-imp-inicio-fun-destaque-administracao.md).
+**Resultado:** selo verde com texto em tom terracota e escudo decorativo para “Você administra este Núcleo.”; condicionado ao papel admin da sessão existente. Mensagem de participante preservada. Página e Atlas alinhados; manifestos3.0.5. DOCS_DIR:docs. **Validação:** tipos, seis testes de lógica e sintaxe do Atlas aprovados, autorrevisão/diff. Sem inspeção visual autenticada ou build novo. [Registro](registros/registro-v3.0.5-2026-10-21-imp-inicio-fun-destaque-administracao.md).
 
 **Continuidade:** conferir selo com administrador e ausência do selo com membro em desktop/celular. **Contador:**152; último marco100/próximo200. **Unidades prontas para commit:** destaque de administração (`fix(inicio): destacar indicação de administração do Núcleo`) e registros anteriores de execução local. Sem commit/push/deploy; trabalho preexistente preservado. Superpowers brainstorming e verificação proporcionais; sem nova integração, documentação tecnológica ou pesquisa avançada que exija Context7/Octocode.
 
